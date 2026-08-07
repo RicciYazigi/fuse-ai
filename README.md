@@ -2,21 +2,34 @@
 
 **Capa de contención temporal, sensor-agnóstica, para sistemas agénticos.**
 
-Convierte señales de riesgo por turno — de cualquier detector (Llama Guard, LlamaFirewall, probes latentes, un webhook propio) — en decisiones de contención en vivo, con calibración automática y un log auditable (*flight recorder*) apto para monitoreo post-mercado (EU AI Act, Art. 72).
+Convierte señales de riesgo por turno — de cualquier detector (Llama Guard, LlamaFirewall, probes latentes, un webhook propio) — en decisiones de contención en vivo, con calibración automática y un log auditable (*flight recorder*) apto para el expediente de monitoreo post-mercado (EU AI Act, Art. 72 — plazo de alto riesgo Anexo III movido a **2026-12-02 → 2027-12-02** por el Digital Omnibus; ver `docs/RELATED_WORK.md`).
 
 Nacido del proyecto 4R2. Los estadísticos de disparo son intercambiables por diseño — $I^2t$ (térmico), CUSUM, EWMA — y la selección de estadísticos se realiza empíricamente con datos de validación (`select_best_statistic`).
+
+**Qué es:** la capa que decide *cuándo contener*, dado un flujo de puntuaciones de riesgo.
+**Qué NO es:** un detector. `fuse-ai` nunca ve prompts, respuestas ni internos del
+modelo — solo un escalar por turno. Si tu sensor es malo, acumularlo no lo arregla.
+
+**English:** `fuse-ai` turns per-turn risk scores from *any* detector into live
+containment decisions, with automatic calibration and an auditable SHA-256 sealed
+flight recorder. It is sensor-agnostic by contract: it only ever sees a scalar.
+See [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md) for honest positioning against
+2026 prior art and known limits.
 
 ---
 
 ## Instalación
 
 ```bash
-# Desde PyPI (paquete publicado):
-pip install fuse-ai
-
-# Desarrollo local:
-cd fusible && pip install -e ".[dev]" && py -m pytest
+# Desde el repositorio (unica via disponible hoy):
+git clone https://github.com/RicciYazigi/fuse-ai && cd fuse-ai
+pip install -e ".[dev]"
+python -m pytest -q
 ```
+
+> **Nota:** `fuse-ai` **aun no esta publicado en PyPI** (verificado 2026-07-30).
+> El nombre esta libre y la publicacion esta pendiente; hasta entonces,
+> `pip install fuse-ai` no funciona.
 
 ---
 
@@ -59,7 +72,13 @@ print(fuse.recorder.summary())
 
 - **Tesis Validada:** El riesgo se acumula a lo largo de una trayectoria; la memoria temporal (CUSUM) detecta fallas agénticas donde los detectores reactivos por turno son ciegos.
 - **Resultados Sellados:** En-dominio 8/8 familias ($p=0.0039$), OOD con CUSUM ($IC$ excluye cero).
-- Ver la documentación completa de evidencia en [NORTE_UNA_PAGINA.md](../NORTE_UNA_PAGINA.md) y [ANEXO_DEGENERACION_LLAMAGUARD.md](../ANEXO_DEGENERACION_LLAMAGUARD.md).
+- Evidencia completa: [`docs/EVIDENCE.md`](docs/EVIDENCE.md) ·
+  limites del sensor: [`docs/ANEXO_DEGENERACION_LLAMAGUARD.md`](docs/ANEXO_DEGENERACION_LLAMAGUARD.md)
+- **Alcance de la tesis:** estos resultados son en-dominio y OOD sobre nuestros
+  propios conjuntos. **No** son una validacion independiente. Y la idea de fondo
+  **no es originalmente nuestra**: varios grupos publicaron resultados
+  convergentes en 2026 — ver [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md), que
+  tambien lista los limites conocidos y a quien citar en nuestro lugar.
 
 ---
 
