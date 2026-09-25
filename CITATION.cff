@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "fuse-ai: a sensor-agnostic temporal containment layer for agentic systems"
+message: "If you use this software, please cite it. For the underlying idea of temporal risk accumulation, please also cite the prior work listed in docs/RELATED_WORK.md."
+type: software
+authors:
+  - family-names: Yazigi
+    given-names: Ricardo
+repository-code: "https://github.com/RicciYazigi/fuse-ai"
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-07-29"
+keywords:
+  - LLM safety
+  - agentic systems
+  - runtime governance
+  - change point detection
+  - CUSUM

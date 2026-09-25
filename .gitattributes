@@ -1,0 +1,11 @@
+# LF en todo el repo. Un CRLF cambia el SHA-256 de un artefacto sellado sin
+# cambiar su contenido — el flight recorder de esta libreria emite hashes, asi
+# que los finales de linea son parte del contrato de reproducibilidad.
+* text=auto eol=lf
+*.py    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.toml  text eol=lf
+*.yml   text eol=lf
+*.sh    text eol=lf
+*.bat   text eol=crlf
